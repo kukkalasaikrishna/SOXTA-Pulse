@@ -95,3 +95,7 @@ Tests use only local loopback HTTP servers: no internet access or third-party se
 
 **Project concept and organization:** SOXTA GROUPS.  
 **Implementation:** AI-assisted prototype for the organization, December 2026.
+
+## Official SOXTA GROUPS website
+
+Explore our engineering portfolio and services at [SOXTA Groups Insider](https://soxta-groups-insider.web.app/).
