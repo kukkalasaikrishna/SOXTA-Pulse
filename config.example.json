@@ -1,0 +1,12 @@
+{
+  "interval_seconds": 30,
+  "timeout_seconds": 5,
+  "workers": 4,
+  "targets": [
+    {
+      "name": "Local demo",
+      "url": "http://127.0.0.1:8080/",
+      "expected_status": [200]
+    }
+  ]
+}

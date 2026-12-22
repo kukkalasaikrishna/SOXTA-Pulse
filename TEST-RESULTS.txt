@@ -1,0 +1,22 @@
+test_bad_urls (test_pulse.ConfigTests.test_bad_urls) ... ok
+test_defaults (test_pulse.ConfigTests.test_defaults) ... ok
+test_duplicate_names (test_pulse.ConfigTests.test_duplicate_names) ... ok
+test_invalid_status (test_pulse.ConfigTests.test_invalid_status) ... ok
+test_invalid_values (test_pulse.ConfigTests.test_invalid_values) ... ok
+test_load_invalid_file (test_pulse.ConfigTests.test_load_invalid_file) ... ok
+test_override (test_pulse.ConfigTests.test_override) ... ok
+test_first_failure_alert_repeat_recovery (test_pulse.HistoryTests.test_first_failure_alert_repeat_recovery) ... ok
+test_name_changed_url_separate_history (test_pulse.HistoryTests.test_name_changed_url_separate_history) ... ok
+test_window_report (test_pulse.HistoryTests.test_window_report) ... ok
+test_actual_cli_outage_recovery_and_report (test_pulse.LocalHTTPTests.test_actual_cli_outage_recovery_and_report) ... ok
+test_connection_refused (test_pulse.LocalHTTPTests.test_connection_refused) ... ok
+test_custom_expected_status (test_pulse.LocalHTTPTests.test_custom_expected_status) ... ok
+test_no_redirect (test_pulse.LocalHTTPTests.test_no_redirect) ... ok
+test_success_and_latency (test_pulse.LocalHTTPTests.test_success_and_latency) ... ok
+test_timeout (test_pulse.LocalHTTPTests.test_timeout) ... ok
+test_unexpected_status (test_pulse.LocalHTTPTests.test_unexpected_status) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.256s
+
+OK
