@@ -93,6 +93,8 @@ python -m unittest discover -s tests -v
 
 Tests use only local loopback HTTP servers: no internet access or third-party services needed.
 
+The 19-test suite includes CLI checks for mixed healthy/unhealthy targets (including accepted redirects), one outage event per affected endpoint, recovery, and invalid configuration failing with exit code 2 without creating a database. These are reproducible local tests, not production uptime measurements.
+
 **Project concept and organization:** SOXTA GROUPS.  
 **Implementation:** AI-assisted prototype for the organization, December 2026.
 

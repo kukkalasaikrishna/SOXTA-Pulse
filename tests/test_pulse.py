@@ -139,6 +139,48 @@ class LocalHTTPTests(unittest.TestCase):
             self.assertEqual(events.stdout.count("RECOVERY"), 1)
 
 
+    def test_multiple_targets_report_independent_health(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            config = path / "config.json"
+            config.write_text(json.dumps({"workers": 2, "targets": [
+                {"name": "Expected redirect", "url": self.base + "/redirect",
+                 "expected_status": [302]},
+                {"name": "Failed endpoint", "url": self.base + "/",
+                 "expected_status": [200]},
+            ]}), encoding="utf-8")
+            db = path / "history.sqlite3"
+            self.server.status = 503
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "pulse.py"), "--db", str(db),
+                 "run", "--config", str(config), "--once"],
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn("UP 'Expected redirect' HTTP=302", result.stdout)
+            self.assertIn("DOWN 'Failed endpoint' HTTP=503", result.stdout)
+            self.assertEqual(result.stdout.count("ALERT OUTAGE"), 1)
+            with sqlite3.connect(db) as connection:
+                rows = connection.execute(
+                    "SELECT target, up, http_status FROM checks ORDER BY target").fetchall()
+                self.assertEqual(rows, [("Expected redirect", 1, 302),
+                                        ("Failed endpoint", 0, 503)])
+                self.assertEqual(connection.execute("SELECT count(*) FROM events").fetchone()[0], 1)
+
+    def test_invalid_config_exit_code_and_no_database(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            config = path / "broken.json"
+            config.write_text("{", encoding="utf-8")
+            db = path / "unused.sqlite3"
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "pulse.py"), "--db", str(db),
+                 "run", "--config", str(config), "--once"],
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("ERROR:", result.stderr)
+            self.assertFalse(db.exists())
+
+
 class ConfigTests(unittest.TestCase):
     def raw(self):
         return {"targets": [{"name": "example", "url": "https://example.test/health"}]}
